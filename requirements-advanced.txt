@@ -1,8 +1,0 @@
--r requirements-core.txt
-xgboost>=1.7.0,<2.1.0
-lightgbm>=3.3.0,<4.4.0
-shap>=0.41.0,<0.46.0
-lime>=0.2.0,<0.3.0
-eli5>=0.13.0,<0.14.0
-mlflow>=2.1.0,<2.13.0
-cleverhans>=4.0.0,<4.1.0

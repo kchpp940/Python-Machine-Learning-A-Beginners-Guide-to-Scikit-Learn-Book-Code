@@ -142,22 +142,9 @@ graph TD
 
 ### 📋 Prerequisites
 
-Make sure you have **Python 3.8 - 3.11** installed on your system.
+Make sure you have **Python 3.8+** installed on your system.
 
-### 📦 Dependency Files
-
-This project uses split dependency files to avoid installing unnecessary packages:
-
-| File | Chapters | Contents |
-|------|----------|----------|
-| `requirements-core.txt` | 2, 3, 4, 5 | Core ML libraries (NumPy, Pandas, Scikit-Learn, Matplotlib, SciPy) |
-| `requirements-deep-learning.txt` | 5, 6, 7 | Core + TensorFlow for deep learning |
-| `requirements-advanced.txt` | 7, 8 | Core + XGBoost, LightGBM, SHAP, LIME, ELI5, MLflow, CleverHans |
-| `requirements.txt` | - | Alias for `requirements-core.txt` (default) |
-
-### 🚀 Quick Start (Core - Most Users)
-
-For **Chapters 2-5** (core machine learning):
+### 🚀 Quick Start
 
 1️⃣ **Clone the Repository**
 ```bash
@@ -167,26 +154,22 @@ cd Python-Machine-Learning-A-Beginners-Guide-to-Scikit-Learn-Book-Code
 
 2️⃣ **Create Virtual Environment** (Recommended)
 ```bash
-# Using venv (cross-platform)
+# Using venv
 python -m venv ml_env
+source ml_env/bin/activate  # On Windows: ml_env\Scripts\activate
 
-# macOS/Linux
-source ml_env/bin/activate
-
-# Windows (PowerShell)
-ml_env\Scripts\Activate.ps1
-
-# Windows (Command Prompt)
-ml_env\Scripts\activate.bat
+# Using conda
+conda create -n ml_env python=3.8
+conda activate ml_env
 ```
 
-3️⃣ **Install Core Dependencies**
+3️⃣ **Install Dependencies**
 ```bash
-# Upgrade pip first
-pip install --upgrade pip
-
-# Install core dependencies (Chapters 2-5, 7-8)
+# Using pip
 pip install -r requirements.txt
+
+# Using conda
+conda env create -f environment.yml
 ```
 
 4️⃣ **Launch Jupyter Notebook**
@@ -194,98 +177,18 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
----
+### 📦 Required Libraries
 
-### 🧠 Deep Learning Setup (Chapters 5-7)
-
-For **Chapters 5, 6, 7** (neural networks, deep learning):
-
-```bash
-pip install -r requirements-deep-learning.txt
-```
-
-> **Note for Apple Silicon (M1/M2/M3) Macs**: If TensorFlow installation fails, try:
-> ```bash
-> pip install tensorflow-macos tensorflow-metal
-> ```
-
----
-
-### ⚡ Advanced Setup (Chapters 7-8)
-
-For **Chapters 7, 8** (model explainability, ensemble methods, adversarial attacks):
-
-```bash
-pip install -r requirements-advanced.txt
-```
-
-This includes XGBoost, LightGBM, SHAP, LIME, ELI5, MLflow, and CleverHans.
-
----
-
-### 📚 Required Libraries
-
-#### Core Libraries (All Chapters)
-
-| Library | Version Range | Purpose |
-|---------|---------------|---------|
-| NumPy | `>=1.21.0, <2.0.0` | Numerical computing |
-| Pandas | `>=1.3.0, <2.2.0` | Data manipulation |
-| Matplotlib | `>=3.4.0, <3.9.0` | Data visualization |
-| Seaborn | `>=0.11.0, <0.13.0` | Statistical visualization |
-| Scikit-Learn | `>=1.0.0, <1.4.0` | Machine learning |
-| SciPy | `>=1.7.0, <1.12.0` | Scientific computing |
-| Joblib | `>=1.0.0` | Model serialization |
-| Jupyter | `>=1.0.0` | Interactive notebooks |
-| Notebook | `>=6.4.0` | Jupyter notebook server |
-
-#### Deep Learning Libraries (Chapter 6 Only)
-
-| Library | Version Range | Purpose |
-|---------|---------------|---------|
-| TensorFlow | `>=2.8.0, <2.16.0` | Deep learning (includes Keras) |
-
-#### Optional Advanced Libraries (Chapters 7-8)
-
-These libraries are used in advanced sections but are not required for basic chapters:
-
-| Library | Purpose |
-|---------|---------|
-| XGBoost | Gradient boosting |
-| LightGBM | Gradient boosting |
-| SHAP | Model explainability |
-| LIME | Model explainability |
-| ELI5 | Model explainability |
-| MLflow | Experiment tracking |
-| CleverHans | Adversarial attacks |
-
-To install optional libraries:
-```bash
-pip install xgboost lightgbm shap lime eli5 mlflow cleverhans
-```
-
----
-
-### 💡 Troubleshooting
-
-**TensorFlow Installation Issues:**
-- Use Python 3.9 - 3.11 for best TensorFlow compatibility
-- On Apple Silicon, use `tensorflow-macos` instead of `tensorflow`
-- On Windows, ensure you have the latest Visual C++ redistributable installed
-
-**Slow Installation:**
-```bash
-# Use a mirror for faster downloads
-pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-```
-
-**Using Local Modules:**
-
-The notebooks import from local helper modules:
-- `model_split.py`: Shared train-test split and evaluation utilities
-- `chapter3_data.py`: Data loading functions for Chapter 3
-
-These are included in the repository and don't require separate installation.
+| Library | Version | Purpose |
+|---------|---------|---------|
+| ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy) | `>=1.21.0` | Numerical computing |
+| ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas) | `>=1.3.0` | Data manipulation |
+| ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat) | `>=3.4.0` | Data visualization |
+| ![Seaborn](https://img.shields.io/badge/Seaborn-3776AB?style=flat) | `>=0.11.0` | Statistical visualization |
+| ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat&logo=scikit-learn) | `>=1.0.0` | Machine learning |
+| ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow) | `>=2.8.0` | Deep learning |
+| ![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras) | `>=2.8.0` | Neural networks |
+| ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter) | `>=1.0.0` | Interactive notebooks |
 
 ---
 
