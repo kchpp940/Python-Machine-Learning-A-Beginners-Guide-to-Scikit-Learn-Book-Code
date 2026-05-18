@@ -1,0 +1,43 @@
+{
+  "sklearn_version": "1.7.2",
+  "python_version": "3.13.9",
+  "saved_at": "2026-05-18T00:21:36.165208",
+  "model_info": {
+    "model_type": "DecisionTreeClassifier",
+    "module": "sklearn.tree._classes",
+    "params": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 3,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": null,
+      "splitter": "best"
+    }
+  },
+  "feature_names": [
+    "Height",
+    "Weight",
+    "Age",
+    "Gender"
+  ],
+  "n_features": 4,
+  "target_name": "Health Condition",
+  "target_dtype": "int64",
+  "target_classes": [
+    "0"
+  ],
+  "chapter": "Chapter 4",
+  "section": "4.3 Decision Trees",
+  "task": "classification",
+  "data_source": "synthetic_health_data",
+  "max_depth": 3,
+  "notebook_source": "CHAPTER 4 SUPERVISED LEARNING .ipynb",
+  "description": "DecisionTreeClassifier trained on synthetic health data with 4 features"
+}
