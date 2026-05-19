@@ -1,0 +1,16 @@
+# ==============================================================================
+# Chapter 7: Model Selection & Evaluation Dependencies
+# Install after core dependencies: pip install -r requirements-chapter7.txt
+# ==============================================================================
+
+# Bayesian optimization
+bayesian-optimization>=1.4.0
+
+# Model interpretation
+shap>=0.41.0
+lime>=0.2.0
+eli5>=0.13.0
+lrp-pf-auc>=0.1.0
+
+# Experiment tracking
+mlflow>=2.0.0,<3.0.0

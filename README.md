@@ -131,17 +131,10 @@ graph TD
 - 🔄 Cross-Validation
 - 🛠️ Pipeline Creation
 
-### 🚀 Chapter 6: Deep Learning
-- 🧠 **Neural Networks & Backpropagation**
-  - Keras-based DNN for regression
-  - Manual backpropagation implementation (no frameworks)
-- 🖼️ **Convolutional Neural Networks (CNNs)**
-  - CIFAR-10 image classification (10 classes)
-  - Cat/Dog binary classification
-- 📝 **Recurrent Neural Networks (RNNs/LSTMs)**
-  - IMDB movie review sentiment analysis
-
-> **Note**: Chapter 6 requires TensorFlow/Keras. See [Deep Learning Setup](#-deep-learning-setup) below.
+### 🚀 Chapter 6: Real-World Projects
+- 🏠 House Price Prediction
+- � Customer Segmentation
+- � Sentiment Analysis
 
 ---
 
@@ -170,82 +163,66 @@ conda create -n ml_env python=3.8
 conda activate ml_env
 ```
 
-3️⃣ **Install Dependencies**
-```bash
-# Using pip (all chapters)
-pip install -r requirement.txt
+3️⃣ **Install Core Dependencies**
 
-# For Chapter 6 only (minimal install)
-pip install tensorflow>=2.8.0 keras>=2.8.0 numpy>=1.21.0 matplotlib>=3.4.0 scikit-learn>=1.0.0 jupyter>=1.0.0
+> 💡 **What you get**: Chapters 2-4 fully functional. Chapters 5-8 will show friendly setup hints if run without their optional dependencies.
+
+```bash
+# Install base dependencies for Chapters 2-4
+pip install -r requirement.txt
 ```
 
-4️⃣ **Launch Jupyter Notebook**
+4️⃣ **Install Chapter-Specific Dependencies (Optional)**
+
+> 💡 **What each unlocks**:
+> - `requirements-chapter6.txt` → Unlocks Chapter 5 (autoencoders) & Chapter 6 (deep learning)
+> - `requirements-chapter7.txt` → Unlocks Chapter 7 (model interpretation & optimization)
+> - `requirements-chapter8.txt` → Unlocks Chapter 8 (ensemble learning & adversarial attacks)
+
+Only install these when working on the corresponding chapter:
+
+```bash
+# Chapter 6 (Deep Learning)
+pip install -r requirements-chapter6.txt
+
+# Chapter 7 (Model Selection & Evaluation)
+pip install -r requirements-chapter7.txt
+
+# Chapter 8 (Ensemble Learning)
+pip install -r requirements-chapter8.txt
+```
+
+5️⃣ **Launch Jupyter Notebook**
 ```bash
 jupyter notebook
 ```
 
-### 📦 Required Libraries
+### 📦 Dependency Files Reference
 
-| Library | Version | Purpose |
-|---------|---------|---------|
-| ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy) | `>=1.21.0` | Numerical computing |
-| ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas) | `>=1.3.0` | Data manipulation |
-| ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat) | `>=3.4.0` | Data visualization |
-| ![Seaborn](https://img.shields.io/badge/Seaborn-3776AB?style=flat) | `>=0.11.0` | Statistical visualization |
-| ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat&logo=scikit-learn) | `>=1.0.0` | Machine learning |
-| ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow) | `>=2.8.0` | Deep learning (Chapter 6 only) |
-| ![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras) | `>=2.8.0` | Neural networks (Chapter 6 only) |
-| ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter) | `>=1.0.0` | Interactive notebooks |
+| File | Purpose | Install Command |
+|------|---------|-----------------|
+| `requirement.txt` | Core dependencies (Chapters 2-4) | `pip install -r requirement.txt` |
+| `requirements-chapter6.txt` | Deep Learning (TensorFlow/Keras) | `pip install -r requirements-chapter6.txt` |
+| `requirements-chapter7.txt` | Model interpretation & optimization | `pip install -r requirements-chapter7.txt` |
+| `requirements-chapter8.txt` | Ensemble learning & adversarial ML | `pip install -r requirements-chapter8.txt` |
+
+> **Note**: No additional `!pip install` commands are needed within notebooks. All dependencies are managed through the requirement files above.
 
 ---
 
+### 📑 Chapter Dependency Reference
 
----
+The following table shows which chapter-specific dependency file you need for each chapter:
 
-## 🧠 Chapter 6: Deep Learning Setup
-
-### TensorFlow Installation (Chapter 6 Only)
-
-Chapter 6 examples require **TensorFlow 2.8+**. Install using one of the following methods:
-
-#### Option 1: Install from requirement.txt (recommended)
-```bash
-pip install -r requirement.txt
-```
-
-#### Option 2: Install TensorFlow only
-```bash
-# CPU-only (recommended for beginners)
-pip install tensorflow>=2.8.0
-
-# GPU acceleration (requires NVIDIA GPU with CUDA 11.2+ and cuDNN 8.1+)
-pip install tensorflow>=2.8.0
-```
-
-### Troubleshooting
-
-- **Slow download**: TensorFlow is ~500MB. Use `pip install --timeout=1000 tensorflow>=2.8.0`
-- **Windows install fail**: Install [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
-- **GPU not detected**: Verify CUDA/cuDNN versions match your TensorFlow version
-- **Out of memory**: Reduce `batch_size` in `deep_learning_utils.py`
-
-### Running Chapter 6 Examples
-
-All Chapter 6 code is centralized in `deep_learning_utils.py`. The notebook calls unified workflow functions:
-
-```python
-from deep_learning_utils import (
-    run_regression_workflow,      # DNN regression
-    run_manual_backprop_workflow, # Manual backpropagation
-    run_cifar10_workflow,         # CIFAR-10 CNN
-    run_catdog_workflow,          # Cat/Dog CNN
-    run_imdb_lstm_workflow        # IMDB sentiment LSTM
-)
-
-model, history = run_regression_workflow()
-```
-
-All model architectures, training hyperparameters (epochs, batch_size), plotting, and prediction demos are managed in `deep_learning_utils.py`.
+| Chapter | Core Dependencies | Requires Additional File |
+|---------|-------------------|---------------------------|
+| **Chapter 2: Python Overview** | `numpy`, `pandas` | None |
+| **Chapter 3: Data Preparation** | `numpy`, `pandas`, `scipy`, `matplotlib`, `scikit-learn` | None |
+| **Chapter 4: Supervised Learning** | `numpy`, `pandas`, `matplotlib`, `seaborn`, `scikit-learn` | None |
+| **Chapter 5: Unsupervised Learning** | `numpy`, `scipy`, `matplotlib`, `scikit-learn` | `requirements-chapter6.txt` (for autoencoders) |
+| **Chapter 6: Deep Learning** | `numpy`, `matplotlib` | `requirements-chapter6.txt` |
+| **Chapter 7: Model Selection & Evaluation** | `numpy`, `pandas`, `matplotlib`, `scikit-learn` | `requirements-chapter7.txt` |
+| **Chapter 8: Ensemble Learning** | `numpy`, `pandas`, `matplotlib`, `scikit-learn` | `requirements-chapter8.txt` |
 
 ---
 

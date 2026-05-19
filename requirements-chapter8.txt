@@ -1,0 +1,12 @@
+# ==============================================================================
+# Chapter 8: Ensemble Learning Dependencies
+# Install after core dependencies: pip install -r requirements-chapter8.txt
+# ==============================================================================
+
+# Gradient boosting libraries
+xgboost>=1.7.0,<3.0.0
+lightgbm>=3.3.0,<5.0.0
+
+# Adversarial machine learning (depends on TensorFlow)
+# Install requirements-chapter6.txt first if you haven't already
+cleverhans>=4.0.0

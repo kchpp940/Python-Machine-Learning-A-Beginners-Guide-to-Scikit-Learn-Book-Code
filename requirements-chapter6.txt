@@ -1,0 +1,7 @@
+# ==============================================================================
+# Chapter 6: Deep Learning Dependencies
+# Install after core dependencies: pip install -r requirements-chapter6.txt
+# ==============================================================================
+
+# Deep learning framework (includes Keras)
+tensorflow>=2.11.0,<3.0.0
