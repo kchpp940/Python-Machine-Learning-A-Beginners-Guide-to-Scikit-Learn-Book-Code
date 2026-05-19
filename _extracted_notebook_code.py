@@ -1,23 +1,23 @@
 # From CHAPTER 4 SUPERVISED LEARNING .ipynb - cell ch4-save-model-pkl
-# Save the trained model using unified ModelService
-from model_service import ModelService
-
-service = ModelService()
+# Save the trained model using model_utils (records metadata automatically)
+from model_utils import train_and_save_model, load_model
+from prediction_service import predict
+import sklearn
 
 feature_cols = ['Height', 'Weight', 'Age', 'Gender']
 target_col = 'Health Condition'
 
-# Use unified save_run from model_service
-metadata = service.save_run(
+# Use unified train_and_save_model from model_utils
+model, metadata, scores = train_and_save_model(
     model=tree,
-    run_id="model.pkl",
     X_train=X_train,
     y_train=y_train,
+    save_path="model.pkl",
     X_test=X_test,
     y_test=y_test,
     feature_names=feature_cols,
     target_name=target_col,
-    tags={
+    additional_metadata={
         "chapter": "Chapter 4",
         "section": "4.3 Decision Trees",
         "task": "classification",
@@ -29,20 +29,17 @@ metadata = service.save_run(
     method="pickle"
 )
 
-print(f"Model saved as run_id: model.pkl")
-print(f"  Train accuracy: {metadata['scores']['train_score']:.4f}")
-print(f"  Test accuracy: {metadata['scores']['test_score']:.4f}")
-print(f"  Features: {metadata['feature_names']}")
-print(f"  sklearn version: {metadata['sklearn_version']}")
+print(f"✅ Model saved to model.pkl")
+print(f"   Train accuracy: {scores['train_score']:.4f}")
+print(f"   Test accuracy: {scores['test_score']:.4f}")
+print(f"   Features: {feature_cols}")
+print(f"   sklearn version: {metadata['sklearn_version']}")
 
-# === Demo: Load and predict using unified predict_from_run
-print("\n--- Demo: Predict using predict_from_run ---")
+# === Demo: Load and predict using unified prediction_service ===
+print("\n--- Demo: Load saved model and make predictions (using prediction_service) ---")
 
-result = service.predict_from_run(
-    run_id="model.pkl",
-    X=X_test[:5],
-    return_probs=True
-)
+# Use prediction_service for unified prediction flow
+result = predict("model.pkl", X_test[:5], return_probs=True)
 
 print(f"Model: {result.model_type} (Chapter: {result.chapter})")
 print(f"Features: {result.feature_names}")
@@ -54,35 +51,37 @@ print(f"Match: {all(result.predictions == tree.predict(X_test[:5]))}")
 
 
 # From CHAPTER 4 SUPERVISED LEARNING .ipynb - cell model-utils-load-predict-ch4
-# Unified prediction using ModelService (Chapter 4 model)
-from model_service import ModelService
-import numpy as np
-import pandas as pd
+# Unified prediction using prediction_service (Chapter 4 model)
+from prediction_service import list_models, predict
 
-service = ModelService()
-
-# List all available runs
-runs = service.list_runs()
+# List all available models
+models = list_models()
 print("Available models:")
-for r in runs:
-    print(f"  - {r['run_id']} ({r['chapter']}, {r['model_type']}, {r['n_features']} features)")
+for m in models:
+    print(f"  - {m['path']} ({m['chapter']}, {m['model_type']}, {m['n_features']} features)")
 
 # Find Chapter 4 model
-ch4_runs = [r for r in runs if "Chapter 4" in r["chapter"] or "model.pkl" in r["run_id"]]
-if ch4_runs:
-    run_id = ch4_runs[0]["run_id"]
-    print(f"\nUsing model: {run_id}")
+ch4_models = [m for m in models if "Chapter 4" in m["chapter"] or "model.pkl" in m["path"]]
+if ch4_models:
+    model_path = ch4_models[0]["path"]
+    print(f"\nUsing model: {model_path}")
     
-    n_features = ch4_runs[0]["n_features"]
-    feature_names = ch4_runs[0]["feature_names"]
+    # Generate sample data matching the model's feature names
+    import numpy as np
+    import pandas as pd
     
+    n_features = ch4_models[0]["n_features"]
+    feature_names = ch4_models[0]["feature_names"]
+    
+    # Create sample input as DataFrame with correct feature names
     sample_df = pd.DataFrame(
         np.random.rand(5, n_features),
         columns=feature_names
     )
     print(f"\nSample input:\n{sample_df}")
     
-    result = service.predict_from_run(run_id, sample_df, return_probs=True)
+    # Unified prediction - automatically validates features and returns formatted results
+    result = predict(model_path, sample_df, return_probs=True)
     print(f"\n{result}")
     print("\nFormatted predictions:")
     print(result.to_dataframe())
@@ -92,105 +91,111 @@ else:
 
 
 # From CHAPTER 7 MODEL SELECTION AND EVALUATION .ipynb - cell model-utils-usage-ch7
-# Unified ModelService - list all saved runs
-from model_service import ModelService
+# Unified prediction service - list available models
+from prediction_service import list_models, predict, PredictionService
 import numpy as np
 
-service = ModelService()
-runs = service.list_runs()
+# List all available models using unified service
+models = list_models()
 print("Available models:")
-for r in sorted(runs, key=lambda x: x["chapter"]):
-    print(f"  - {r['run_id']}")
-    print(f"    Chapter: {r['chapter']}, Type: {r['model_type']}, Features: {r['n_features']}")
+for m in sorted(models, key=lambda x: x["chapter"]):
+    print(f"  - {m['path']}")
+    print(f"    Chapter: {m['chapter']}, Type: {m['model_type']}, Features: {m['n_features']}")
 
 
 
 # From CHAPTER 7 MODEL SELECTION AND EVALUATION .ipynb - cell model-utils-load-predict-ch7
-# Unified prediction using ModelService (Chapter 7 model)
-from model_service import ModelService
+# Unified prediction using prediction_service (Chapter 7 model)
+from prediction_service import predict, list_models
 import numpy as np
-import pandas as pd
 
-service = ModelService()
+# Find Chapter 7 model
+models = list_models()
+ch7_models = [m for m in models if "Chapter 7" in m["chapter"]]
 
-runs = service.list_runs()
-ch7_runs = [r for r in runs if "Chapter 7" in r["chapter"]]
-
-if ch7_runs:
-    run_id = ch7_runs[0]["run_id"]
-    n_features = ch7_runs[0]["n_features"]
-    feature_names = ch7_runs[0]["feature_names"]
+if ch7_models:
+    model_path = ch7_models[0]["path"]
+    n_features = ch7_models[0]["n_features"]
+    feature_names = ch7_models[0]["feature_names"]
     
-    print(f"Using model: {run_id}")
-    print(f"Model type: {ch7_runs[0]['model_type']}")
+    print(f"Using model: {model_path}")
+    print(f"Model type: {ch7_models[0]['model_type']}")
     print(f"Expected features: {feature_names}")
     
+    # Generate sample data
     X_sample = pd.DataFrame(
         np.random.rand(3, n_features),
         columns=feature_names
     )
+    print(f"\nSample input shape: {X_sample.shape}")
     
-    result = service.predict_from_run(run_id, X_sample, return_probs=True)
+    # Unified prediction - single call handles everything
+    result = predict(model_path, X_sample, return_probs=True)
     print(f"\n{result}")
     print("\nPredictions with probabilities:")
     print(result.to_dataframe())
 else:
-    print("Run the training cells above first to generate the Chapter 7 model.")
+    print("Run train_ch7.py first to generate the Chapter 7 model.")
 
 
 
 # From CHAPTER 8 THE POWER OF COMBINING ENSEMBLE LEARNING METHODS.ipynb - cell model-utils-usage-ch8
-# Unified ModelService - list all saved runs
-from model_service import ModelService
+# Unified prediction service - list available models
+from prediction_service import list_models, predict, PredictionService
 import numpy as np
 
-service = ModelService()
-runs = service.list_runs()
+# List all available models using unified service
+models = list_models()
 print("Available models:")
-for r in sorted(runs, key=lambda x: x["chapter"]):
-    print(f"  - {r['run_id']}")
-    print(f"    Chapter: {r['chapter']}, Type: {r['model_type']}, Features: {r['n_features']}")
+for m in sorted(models, key=lambda x: x["chapter"]):
+    print(f"  - {m['path']}")
+    print(f"    Chapter: {m['chapter']}, Type: {m['model_type']}, Features: {m['n_features']}")
 
 
 
 # From CHAPTER 8 THE POWER OF COMBINING ENSEMBLE LEARNING METHODS.ipynb - cell model-utils-load-predict-ch8
-# Unified prediction using ModelService (Chapter 8 model)
-from model_service import ModelService
+# Unified prediction using prediction_service (Chapter 8 model)
+from prediction_service import predict, list_models, PredictionService
 import numpy as np
 import pandas as pd
 
-service = ModelService()
+# Find Chapter 8 model
+models = list_models()
+ch8_models = [m for m in models if "random_forest.joblib" in m["path"] or "Chapter 8" in m["chapter"]]
 
-runs = service.list_runs()
-ch8_runs = [r for r in runs if "random_forest.joblib" in r["run_id"] or "Chapter 8" in r["chapter"]]
-
-if ch8_runs:
-    run_id = ch8_runs[0]["run_id"]
-    n_features = ch8_runs[0]["n_features"]
-    feature_names = ch8_runs[0]["feature_names"]
+if ch8_models:
+    model_path = ch8_models[0]["path"]
+    n_features = ch8_models[0]["n_features"]
+    feature_names = ch8_models[0]["feature_names"]
     
-    print(f"Using model: {run_id}")
-    print(f"Model type: {ch8_runs[0]['model_type']}")
+    print(f"Using model: {model_path}")
+    print(f"Model type: {ch8_models[0]['model_type']}")
     print(f"Expected features: {feature_names}")
     
+    # Generate sample data
     X_sample = pd.DataFrame(
         np.random.rand(3, n_features),
         columns=feature_names
     )
-    result = service.predict_from_run(run_id, X_sample, return_probs=True)
+    print(f"\nSample input shape: {X_sample.shape}")
+    
+    # Unified prediction - single call handles everything
+    result = predict(model_path, X_sample, return_probs=True)
     print(f"\n{result}")
     print("\nPredictions with probabilities:")
     print(result.to_dataframe())
     
+    # Batch prediction example
     print("\n--- Batch prediction example ---")
+    service = PredictionService()
     batch_df = pd.DataFrame(
         np.random.rand(20, n_features),
         columns=feature_names
     )
-    batch_result = service.predict_from_run(run_id, batch_df, return_probs=True)
+    batch_result = service.predict_batch(model_path, batch_df, chunk_size=10)
     print(f"Batch predictions: {len(batch_result.predictions)} samples")
     print(f"Average confidence: {batch_result.confidence.mean():.4f}")
 else:
-    print("Run the training cells above first to generate random_forest.joblib")
+    print("Run train_ch8.py first to generate random_forest.joblib")
 
 
