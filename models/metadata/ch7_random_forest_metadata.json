@@ -1,0 +1,56 @@
+{
+  "sklearn_version": "1.7.2",
+  "python_version": "3.13.9",
+  "saved_at": "2026-05-19T09:07:37.627952",
+  "model_info": {
+    "model_type": "RandomForestClassifier",
+    "module": "sklearn.ensemble._forest",
+    "params": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": null,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "feature_names": [
+    "feature_0",
+    "feature_1",
+    "feature_2",
+    "feature_3",
+    "feature_4",
+    "feature_5",
+    "feature_6",
+    "feature_7",
+    "feature_8",
+    "feature_9"
+  ],
+  "n_features": 10,
+  "target_name": "class",
+  "target_dtype": "int64",
+  "target_classes": [
+    "0",
+    "1"
+  ],
+  "chapter": "Chapter 7",
+  "section": "7.15 Model Persistence",
+  "notebook_source": "CHAPTER 7 MODEL SELECTION AND EVALUATION .ipynb",
+  "task": "classification",
+  "data_source": "dl.make_dataset('synth_classification')",
+  "n_estimators": 100,
+  "description": "RandomForestClassifier for Chapter 7 model persistence example"
+}

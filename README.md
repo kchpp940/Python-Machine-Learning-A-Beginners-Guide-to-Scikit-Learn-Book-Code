@@ -50,7 +50,7 @@ graph TD
 ## 📖 About the Book
 
 <div align="center">
-<img src="https://github.com/JambaAcademy/Python-Machine-Learning-A-Beginners-Guide-to-Scikit-Learn-Book-Code/blob/main/DATA/book_1.png" alt="Book Cover" width="800"/>
+<img src="https://github.com/JambaAcademy/Python-Machine-Learning-A-Beginners-Guide-to-Scikit-Learn-Book-Code/blob/main/assets/images/book_1.png" alt="Book Cover" width="800"/>
 </div>
 
 **"Python Machine Learning: A Beginner's Guide to Scikit-Learn"** is your gateway to the exciting world of machine learning. This comprehensive guide transforms complex ML concepts into digestible, practical knowledge through:
@@ -71,6 +71,36 @@ graph TD
 
 ```
 📁 Python-Machine-Learning-Scikit-Learn/
+├── 📁 data/                          # 数据目录
+│   ├── 📁 raw/                       # 原始数据（CSV等）
+│   │   ├── example_data.csv
+│   │   ├── example_missing_data.csv
+│   │   └── house-prices.csv
+│   └── 📁 processed/                 # 处理后的数据
+│
+├── 📁 models/                        # 训练后的模型
+│   ├── model.pkl
+│   ├── ch7_random_forest.pkl
+│   ├── random_forest.joblib
+│   └── 📁 metadata/                  # 模型元数据
+│       ├── model_metadata.json
+│       ├── ch7_random_forest_metadata.json
+│       └── random_forest_metadata.json
+│
+├── 📁 outputs/                       # 输出产物
+│   ├── 📁 predictions/               # 预测结果
+│   └── 📁 visualizations/            # 可视化图表
+│
+├── 📁 assets/                        # 静态资源
+│   └── 📁 images/                    # 图片资源
+│       └── book_1.png
+│
+├── 📁 src/                           # Python 源代码
+│   ├── __init__.py
+│   └── config.py                     # 统一路径配置入口
+│
+├── 📁 notebooks/                     # Jupyter notebooks（待迁移）
+│
 ├── 📓 Notebooks
 │   ├── CHAPTER 2 PYTHON A BEGINNER S OVERVIEW .ipynb
 │   ├── CHAPTER 3 DATA PREPARATION .ipynb
@@ -82,7 +112,8 @@ graph TD
 │
 ├── 🛠️ Tools & Utilities
 │   ├── run_notebooks.py              # Unified notebook execution entry point
-│   └── setup_utils.py                # Setup utilities and dependency checking
+│   ├── setup_utils.py                # Setup utilities and dependency checking
+│   └── model_split.py
 │
 ├── 📦 Requirements (per chapter)
 │   ├── requirements-chapter3.txt
@@ -92,21 +123,35 @@ graph TD
 │   ├── requirements-chapter7.txt
 │   └── requirements-chapter8.txt
 │
-├── 📊 Data
-│   └── DATA/
-│       ├── example_data.csv
-│       ├── example_missing_data.csv
-│       └── house-prices.csv
-│
 ├── 📖 Documentation
 │   ├── README.md
 │   └── requirement.txt               # Legacy requirements file
 │
-└── 💾 Saved Models
+└── 💾 Legacy Models (backward compatibility)
+    ├── DATA/                         # Legacy data directory
     ├── model.pkl
     ├── random_forest.joblib
-    ├── ch7_random_forest.pkl
-    └── model_split.py
+    └── ch7_random_forest.pkl
+```
+
+### 🔧 Path Configuration
+
+所有路径通过 `src/config.py` 统一管理，避免硬编码：
+
+```python
+from src import get_data_path, get_model_path, get_asset_path, get_metadata_path
+
+# 获取数据文件路径
+data_path = get_data_path("house_prices")  # -> data/raw/house-prices.csv
+
+# 获取模型文件路径
+model_path = get_model_path("chapter4_decision_tree")  # -> models/model.pkl
+
+# 获取元数据路径
+metadata_path = get_metadata_path("chapter4_decision_tree")  # -> models/metadata/model_metadata.json
+
+# 获取资源路径
+cover_path = get_asset_path("book_cover")  # -> assets/images/book_1.png
 ```
 
 ---
