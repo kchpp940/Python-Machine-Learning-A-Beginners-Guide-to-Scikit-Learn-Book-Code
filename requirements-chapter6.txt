@@ -1,7 +1,14 @@
-# ==============================================================================
-# Chapter 6: Deep Learning Dependencies
-# Install after core dependencies: pip install -r requirements-chapter6.txt
-# ==============================================================================
+# Chapter 6: 深度学习 (Deep Learning)
+# 必需依赖
+numpy>=1.21.0
+pandas>=1.3.0
+scikit-learn>=1.0.0
+matplotlib>=3.4.0
 
-# Deep learning framework (includes Keras)
-tensorflow>=2.11.0,<3.0.0
+# 深度学习框架（必需）
+tensorflow>=2.8.0
+keras>=2.8.0
+
+# 可选依赖
+torch>=1.12.0     # PyTorch (可选替代方案)
+torchvision>=0.13.0  # PyTorch 视觉库

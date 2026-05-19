@@ -71,22 +71,42 @@ graph TD
 
 ```
 📁 Python-Machine-Learning-Scikit-Learn/
-├── CHAPTER 2 PYTHON A BEGINNER S OVERVIEW .ipynb
-├── CHAPTER 3 DATA PREPARATION .ipynb
-├── CHAPTER 4 SUPERVISED LEARNING .ipynb
-├── CHAPTER 5 UNSUPERVISED LEARNING.ipynb
-├── CHAPTER 6 DEEP LEARNING.ipynb
-├── CHAPTER 7 MODEL SELECTION AND EVALUATION .ipynb
-├── CHAPTER 8 THE POWER OF COMBINING ENSEMBLE LEARNING METHODS.ipynb
-├── DATA
-    ├── example_data.csv
-    ├── example_missing_data.csv
-    └── house-prices.csv
-├── README.md
-├── Stackoverflow Test.ipynb
-├── model.pkl
-├── random_forest.joblib
-└── requirement.txt
+├── 📓 Notebooks
+│   ├── CHAPTER 2 PYTHON A BEGINNER S OVERVIEW .ipynb
+│   ├── CHAPTER 3 DATA PREPARATION .ipynb
+│   ├── CHAPTER 4 SUPERVISED LEARNING .ipynb
+│   ├── CHAPTER 5 UNSUPERVISED LEARNING.ipynb
+│   ├── CHAPTER 6 DEEP LEARNING.ipynb
+│   ├── CHAPTER 7 MODEL SELECTION AND EVALUATION .ipynb
+│   └── CHAPTER 8 THE POWER OF COMBINING ENSEMBLE LEARNING METHODS.ipynb
+│
+├── 🛠️ Tools & Utilities
+│   ├── run_notebooks.py              # Unified notebook execution entry point
+│   └── setup_utils.py                # Setup utilities and dependency checking
+│
+├── 📦 Requirements (per chapter)
+│   ├── requirements-chapter3.txt
+│   ├── requirements-chapter4.txt
+│   ├── requirements-chapter5.txt
+│   ├── requirements-chapter6.txt
+│   ├── requirements-chapter7.txt
+│   └── requirements-chapter8.txt
+│
+├── 📊 Data
+│   └── DATA/
+│       ├── example_data.csv
+│       ├── example_missing_data.csv
+│       └── house-prices.csv
+│
+├── 📖 Documentation
+│   ├── README.md
+│   └── requirement.txt               # Legacy requirements file
+│
+└── 💾 Saved Models
+    ├── model.pkl
+    ├── random_forest.joblib
+    ├── ch7_random_forest.pkl
+    └── model_split.py
 ```
 
 ---
@@ -144,85 +164,93 @@ graph TD
 
 Make sure you have **Python 3.8+** installed on your system.
 
-### 🚀 Quick Start
+### 🚀 Unified Execution (Recommended)
 
-1️⃣ **Clone the Repository**
+We provide a **single unified entry point** that handles everything: dependency checking, data validation, and notebook execution.
+
+#### 1️⃣ Clone & Setup
 ```bash
 git clone https://github.com/JambaAcademy/Python-Machine-Learning-A-Beginners-Guide-to-Scikit-Learn-Book-Code.git
 cd Python-Machine-Learning-A-Beginners-Guide-to-Scikit-Learn-Book-Code
-```
 
-2️⃣ **Create Virtual Environment** (Recommended)
-```bash
-# Using venv
+# Create virtual environment (recommended)
 python -m venv ml_env
-source ml_env/bin/activate  # On Windows: ml_env\Scripts\activate
-
-# Using conda
-conda create -n ml_env python=3.8
-conda activate ml_env
+source ml_env/bin/activate  # Windows: ml_env\Scripts\activate
 ```
 
-3️⃣ **Install Core Dependencies**
+#### 2️⃣ Check Environment
+```bash
+# List all chapters and their configurations
+python run_notebooks.py --list
 
-> 💡 **What you get**: Chapters 2-4 fully functional. Chapters 5-8 will show friendly setup hints if run without their optional dependencies.
+# Check ALL chapters (3-8) for missing dependencies
+python run_notebooks.py --check --ch 3-8
+
+# Check specific chapters
+python run_notebooks.py --check --ch 3,4,5
+```
+
+#### 3️⃣ Install Dependencies
+```bash
+# Install dependencies for Chapter 6 (required for deep learning)
+python run_notebooks.py --install 6
+
+# Install all dependencies for Chapters 3-8
+python run_notebooks.py --install 3-8
+
+# Install including optional dependencies
+python run_notebooks.py --install 3-8 --include-optional
+```
+
+#### 4️⃣ Run Notebooks
+```bash
+# Run all chapters sequentially
+python run_notebooks.py
+
+# Run specific chapters
+python run_notebooks.py --ch 3       # Chapter 3 only
+python run_notebooks.py --ch 3-5     # Chapters 3 to 5
+python run_notebooks.py --ch 3,5,7   # Selected chapters
+
+# Continue even if some notebooks fail
+python run_notebooks.py --no-stop
+
+# Specify output directory
+python run_notebooks.py --output-dir ./my_results
+```
+
+### 📚 Chapter Configuration
+
+Each chapter is fully configured with its notebook, dependencies, and data files:
+
+| Chapter | Notebook | Requirements | Data Files |
+|---------|----------|--------------|------------|
+| **Chapter 3**: Data Preparation | [CHAPTER 3 DATA PREPARATION .ipynb](CHAPTER%203%20DATA%20PREPARATION%20.ipynb) | [requirements-chapter3.txt](requirements-chapter3.txt) | example_data.csv, example_missing_data.csv, house-prices.csv |
+| **Chapter 4**: Supervised Learning | [CHAPTER 4 SUPERVISED LEARNING .ipynb](CHAPTER%204%20SUPERVISED%20LEARNING%20.ipynb) | [requirements-chapter4.txt](requirements-chapter4.txt) | example_data.csv, house-prices.csv |
+| **Chapter 5**: Unsupervised Learning | [CHAPTER 5 UNSUPERVISED LEARNING.ipynb](CHAPTER%205%20UNSUPERVISED%20LEARNING.ipynb) | [requirements-chapter5.txt](requirements-chapter5.txt) | example_data.csv |
+| **Chapter 6**: Deep Learning | [CHAPTER 6 DEEP LEARNING.ipynb](CHAPTER%206%20DEEP%20LEARNING.ipynb) | [requirements-chapter6.txt](requirements-chapter6.txt) | (uses built-in datasets) |
+| **Chapter 7**: Model Selection & Evaluation | [CHAPTER 7 MODEL SELECTION AND EVALUATION .ipynb](CHAPTER%207%20MODEL%20SELECTION%20AND%20EVALUATION%20.ipynb) | [requirements-chapter7.txt](requirements-chapter7.txt) | example_data.csv, house-prices.csv |
+| **Chapter 8**: Ensemble Learning | [CHAPTER 8 THE POWER OF COMBINING ENSEMBLE LEARNING METHODS.ipynb](CHAPTER%208%20THE%20POWER%20OF%20COMBINING%20ENSEMBLE%20LEARNING%20METHODS.ipynb) | [requirements-chapter8.txt](requirements-chapter8.txt) | example_data.csv, house-prices.csv |
+
+### 💡 All Available Commands
 
 ```bash
-# Install base dependencies for Chapters 2-4
-pip install -r requirement.txt
+python run_notebooks.py --help
 ```
 
-4️⃣ **Install Chapter-Specific Dependencies (Optional)**
-
-> 💡 **What each unlocks**:
-> - `requirements-chapter6.txt` → Unlocks Chapter 5 (autoencoders) & Chapter 6 (deep learning)
-> - `requirements-chapter7.txt` → Unlocks Chapter 7 (model interpretation & optimization)
-> - `requirements-chapter8.txt` → Unlocks Chapter 8 (ensemble learning & adversarial attacks)
-
-Only install these when working on the corresponding chapter:
-
-```bash
-# Chapter 6 (Deep Learning)
-pip install -r requirements-chapter6.txt
-
-# Chapter 7 (Model Selection & Evaluation)
-pip install -r requirements-chapter7.txt
-
-# Chapter 8 (Ensemble Learning)
-pip install -r requirements-chapter8.txt
-```
-
-5️⃣ **Launch Jupyter Notebook**
-```bash
-jupyter notebook
-```
-
-### 📦 Dependency Files Reference
-
-| File | Purpose | Install Command |
-|------|---------|-----------------|
-| `requirement.txt` | Core dependencies (Chapters 2-4) | `pip install -r requirement.txt` |
-| `requirements-chapter6.txt` | Deep Learning (TensorFlow/Keras) | `pip install -r requirements-chapter6.txt` |
-| `requirements-chapter7.txt` | Model interpretation & optimization | `pip install -r requirements-chapter7.txt` |
-| `requirements-chapter8.txt` | Ensemble learning & adversarial ML | `pip install -r requirements-chapter8.txt` |
-
-> **Note**: No additional `!pip install` commands are needed within notebooks. All dependencies are managed through the requirement files above.
-
----
-
-### 📑 Chapter Dependency Reference
-
-The following table shows which chapter-specific dependency file you need for each chapter:
-
-| Chapter | Core Dependencies | Requires Additional File |
-|---------|-------------------|---------------------------|
-| **Chapter 2: Python Overview** | `numpy`, `pandas` | None |
-| **Chapter 3: Data Preparation** | `numpy`, `pandas`, `scipy`, `matplotlib`, `scikit-learn` | None |
-| **Chapter 4: Supervised Learning** | `numpy`, `pandas`, `matplotlib`, `seaborn`, `scikit-learn` | None |
-| **Chapter 5: Unsupervised Learning** | `numpy`, `scipy`, `matplotlib`, `scikit-learn` | `requirements-chapter6.txt` (for autoencoders) |
-| **Chapter 6: Deep Learning** | `numpy`, `matplotlib` | `requirements-chapter6.txt` |
-| **Chapter 7: Model Selection & Evaluation** | `numpy`, `pandas`, `matplotlib`, `scikit-learn` | `requirements-chapter7.txt` |
-| **Chapter 8: Ensemble Learning** | `numpy`, `pandas`, `matplotlib`, `scikit-learn` | `requirements-chapter8.txt` |
+| Command | Description |
+|---------|-------------|
+| `--list` | List all chapters with their configurations |
+| `--check` | Check environment without executing |
+| `--check --ch 3-8` | Check specific chapters |
+| `--install 3` | Install dependencies for Chapter 3 |
+| `--install 3-8` | Install dependencies for Chapters 3-8 |
+| `--install all --include-optional` | Install everything |
+| `--ch 3` | Run Chapter 3 only |
+| `--ch 3-5` | Run Chapters 3 to 5 |
+| `--no-stop` | Continue execution on failure |
+| `--output-dir ./results` | Save outputs to custom directory |
+| `--timeout 1200` | Set execution timeout (seconds) |
 
 ---
 

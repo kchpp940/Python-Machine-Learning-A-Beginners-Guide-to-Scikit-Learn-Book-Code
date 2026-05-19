@@ -1,12 +1,18 @@
-# ==============================================================================
-# Chapter 8: Ensemble Learning Dependencies
-# Install after core dependencies: pip install -r requirements-chapter8.txt
-# ==============================================================================
+# Chapter 8: 集成学习 (Ensemble Learning Methods)
+# 必需依赖
+numpy>=1.21.0
+pandas>=1.3.0
+scikit-learn>=1.0.0
+matplotlib>=3.4.0
+seaborn>=0.11.0
+scipy>=1.7.0
+joblib>=1.1.0
 
-# Gradient boosting libraries
-xgboost>=1.7.0,<3.0.0
-lightgbm>=3.3.0,<5.0.0
+# 集成学习专用（必需）
+xgboost>=1.7.0
+lightgbm>=3.3.0
 
-# Adversarial machine learning (depends on TensorFlow)
-# Install requirements-chapter6.txt first if you haven't already
-cleverhans>=4.0.0
+# 可选依赖
+catboost>=1.1.0   # CatBoost 分类器
+shap>=0.40.0      # 模型可解释性
+optuna>=3.0.0     # 超参数优化
