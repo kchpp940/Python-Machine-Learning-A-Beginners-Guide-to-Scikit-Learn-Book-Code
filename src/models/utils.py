@@ -11,7 +11,7 @@ import pandas as pd
 import sklearn
 from sklearn.metrics import accuracy_score, mean_squared_error, r2_score
 
-from .config import (
+from ..config import (
     get_model_read_path,
     get_write_path_for_model,
     get_write_path_for_metadata,

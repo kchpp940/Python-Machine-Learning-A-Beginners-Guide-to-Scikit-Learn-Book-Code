@@ -50,7 +50,7 @@ graph TD
 ## 📖 About the Book
 
 <div align="center">
-<img src="https://github.com/JambaAcademy/Python-Machine-Learning-A-Beginners-Guide-to-Scikit-Learn-Book-Code/blob/main/assets/images/book_1.png" alt="Book Cover" width="800"/>
+<img src="https://github.com/JambaAcademy/Python-Machine-Learning-A-Beginners-Guide-to-Scikit-Learn-Book-Code/blob/main/DATA/book_1.png" alt="Book Cover" width="800"/>
 </div>
 
 **"Python Machine Learning: A Beginner's Guide to Scikit-Learn"** is your gateway to the exciting world of machine learning. This comprehensive guide transforms complex ML concepts into digestible, practical knowledge through:
@@ -71,36 +71,6 @@ graph TD
 
 ```
 📁 Python-Machine-Learning-Scikit-Learn/
-├── 📁 data/                          # 数据目录
-│   ├── 📁 raw/                       # 原始数据（CSV等）
-│   │   ├── example_data.csv
-│   │   ├── example_missing_data.csv
-│   │   └── house-prices.csv
-│   └── 📁 processed/                 # 处理后的数据
-│
-├── 📁 models/                        # 训练后的模型
-│   ├── model.pkl
-│   ├── ch7_random_forest.pkl
-│   ├── random_forest.joblib
-│   └── 📁 metadata/                  # 模型元数据
-│       ├── model_metadata.json
-│       ├── ch7_random_forest_metadata.json
-│       └── random_forest_metadata.json
-│
-├── 📁 outputs/                       # 输出产物
-│   ├── 📁 predictions/               # 预测结果
-│   └── 📁 visualizations/            # 可视化图表
-│
-├── 📁 assets/                        # 静态资源
-│   └── 📁 images/                    # 图片资源
-│       └── book_1.png
-│
-├── 📁 src/                           # Python 源代码
-│   ├── __init__.py
-│   └── config.py                     # 统一路径配置入口
-│
-├── 📁 notebooks/                     # Jupyter notebooks（待迁移）
-│
 ├── 📓 Notebooks
 │   ├── CHAPTER 2 PYTHON A BEGINNER S OVERVIEW .ipynb
 │   ├── CHAPTER 3 DATA PREPARATION .ipynb
@@ -112,8 +82,7 @@ graph TD
 │
 ├── 🛠️ Tools & Utilities
 │   ├── run_notebooks.py              # Unified notebook execution entry point
-│   ├── setup_utils.py                # Setup utilities and dependency checking
-│   └── model_split.py
+│   └── setup_utils.py                # Setup utilities and dependency checking
 │
 ├── 📦 Requirements (per chapter)
 │   ├── requirements-chapter3.txt
@@ -123,36 +92,96 @@ graph TD
 │   ├── requirements-chapter7.txt
 │   └── requirements-chapter8.txt
 │
+├── 📊 Data
+│   └── DATA/
+│       ├── example_data.csv
+│       ├── example_missing_data.csv
+│       └── house-prices.csv
+│
 ├── 📖 Documentation
 │   ├── README.md
 │   └── requirement.txt               # Legacy requirements file
 │
-└── 💾 Legacy Models (backward compatibility)
-    ├── DATA/                         # Legacy data directory
+└── 💾 Saved Models
     ├── model.pkl
     ├── random_forest.joblib
-    └── ch7_random_forest.pkl
+    ├── ch7_random_forest.pkl
+    └── model_split.py
 ```
 
-### 🔧 Path Configuration
+## 📦 Source Code Package Structure
 
-所有路径通过 `src/config.py` 统一管理，避免硬编码：
+The `src/` directory contains a well-organized Python package with the following modules:
+
+```
+src/
+├── config.py              # Global configuration, paths, and constants
+├── data/                  # Data loading and preprocessing
+│   ├── __init__.py
+│   ├── loader.py          # Dataset loading (synthetic + CSV)
+│   └── chapter3.py        # Chapter 3 specific data utilities
+├── models/                # Model training, saving, and optimization
+│   ├── __init__.py
+│   ├── workflow.py        # Unified training/evaluation workflow
+│   ├── service.py         # ModelService for experiment tracking
+│   ├── utils.py           # Model save/load helpers
+│   ├── prediction.py      # Prediction service with result types
+│   ├── optimizer.py       # Grid/Random search, cross-validation
+│   └── pipeline.py        # Pipeline builders for preprocessing
+├── clustering/            # Clustering algorithms and utilities
+│   ├── __init__.py
+│   └── utils.py           # Data generators and clustering runner
+├── evaluation/            # Model evaluation metrics
+│   ├── __init__.py
+│   └── metrics.py         # Classification/regression metric calculators
+├── deep_learning/         # Neural network utilities
+│   ├── __init__.py
+│   └── utils.py           # Activation functions, simple NN implementation
+└── utils/                 # Common utilities (re-exports config)
+    └── __init__.py
+```
+
+### Module Responsibilities
+
+| Module | Responsibility | Key Exports |
+|--------|----------------|-------------|
+| **`src.config`** | Global paths, constants, directory management | `RANDOM_STATE`, `DATA_DIR`, `MODELS_DIR`, path helpers |
+| **`src.data`** | Dataset loading, synthetic data generation | `Dataset`, `load()`, `list_datasets()`, `load_house_prices()` |
+| **`src.models`** | Model training, saving, optimization, pipelines | `model_workflow()`, `ModelService`, `grid_search()`, `build_pipeline()` |
+| **`src.clustering`** | Clustering data generators and execution | `generate_blobs()`, `run_clustering()`, `ClusteringResult` |
+| **`src.evaluation`** | Model evaluation metrics and comparison | `calculate_classification_metrics()`, `compare_models()` |
+| **`src.deep_learning`** | Neural network building blocks | `NeuralNetwork`, `sigmoid()`, `relu()`, loss functions |
+
+### Usage Examples
 
 ```python
-from src import get_data_path, get_model_path, get_asset_path, get_metadata_path
+# Unified import (recommended)
+import src as ml
+from src import model_workflow, ModelService, run_clustering
 
-# 获取数据文件路径
-data_path = get_data_path("house_prices")  # -> data/raw/house-prices.csv
-
-# 获取模型文件路径
-model_path = get_model_path("chapter4_decision_tree")  # -> models/model.pkl
-
-# 获取元数据路径
-metadata_path = get_metadata_path("chapter4_decision_tree")  # -> models/metadata/model_metadata.json
-
-# 获取资源路径
-cover_path = get_asset_path("book_cover")  # -> assets/images/book_1.png
+# Or import from specific submodules
+from src.data import load_dataset
+from src.models import grid_search
+from src.clustering import generate_blobs
 ```
+
+### Backward Compatibility
+
+> **Note**: The `legacy/` directory contains modules solely for backward compatibility with existing user code. They are **not recommended** for new notebooks or code. All notebooks in this repository have been updated to use the new package structure.
+
+| Legacy Module | New Package | Migration Path |
+|---------------|-------------|----------------|
+| `legacy.chapter3_data` | `src.data` | Replace `import chapter3_data as cd` with `from src import data as cd` |
+| `legacy.clustering_utils` | `src.clustering` | Replace `from src.clustering_utils import` with `from src.clustering import` |
+| `legacy.model_workflow` | `src.models` | Replace `from src.model_workflow import` with `from src.models import` |
+| `legacy.model_service` | `src.models` | Replace `from src.model_service import` with `from src.models import` |
+| `legacy.data_loader` | `src.data` | Replace `from src.data_loader import` with `from src.data import` |
+| `legacy.model_utils` | `src.models` | Replace `from src.model_utils import` with `from src.models import` |
+| `legacy.prediction_service` | `src.models` | Replace `from src.prediction_service import` with `from src.models import` |
+| `legacy.deep_learning_utils` | `src.deep_learning` | Replace `from src.deep_learning_utils import` with `from src.deep_learning import` |
+| `legacy.model_split` | `src.models.split` | Replace `import model_split as ms` with `from src.models import split as ms` |
+
+These legacy modules may be removed in a future version.
 
 ---
 

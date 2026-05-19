@@ -20,30 +20,6 @@ from dataclasses import dataclass, field
 
 PROJECT_ROOT = Path(__file__).parent.resolve()
 
-from src.config import (
-    DATA_DIR,
-    DATA_RAW_DIR,
-    DATA_PROCESSED_DIR,
-    MODELS_DIR,
-    MODELS_METADATA_DIR,
-    OUTPUTS_DIR,
-    OUTPUTS_PREDICTIONS_DIR,
-    OUTPUTS_VISUALIZATIONS_DIR,
-    ASSETS_DIR,
-    ASSETS_IMAGES_DIR,
-    NOTEBOOKS_DIR,
-    DATA_FILES,
-    MODEL_FILES,
-    METADATA_FILES,
-    ASSET_FILES,
-    RANDOM_STATE,
-    get_data_path,
-    get_model_path,
-    get_metadata_path,
-    get_asset_path,
-    ensure_dirs,
-)
-
 
 @dataclass
 class PackageInfo:
@@ -271,11 +247,11 @@ def get_chapter_config(chapter: int) -> Optional[ChapterConfig]:
             description="数据清洗、特征工程、数据缩放",
             requirements_file="requirements-chapter3.txt",
             data_files=[
-                str(get_data_path("example_data")),
-                str(get_data_path("example_missing_data")),
-                str(get_data_path("house_prices")),
+                "DATA/example_data.csv",
+                "DATA/example_missing_data.csv",
+                "DATA/house-prices.csv",
             ],
-            custom_modules=["src.data_loader"],
+            custom_modules=["chapter3_data"],
         ),
         4: ChapterConfig(
             chapter=4,
@@ -284,16 +260,10 @@ def get_chapter_config(chapter: int) -> Optional[ChapterConfig]:
             description="回归、分类、决策树、随机森林",
             requirements_file="requirements-chapter4.txt",
             data_files=[
-                str(get_data_path("example_data")),
-                str(get_data_path("house_prices")),
+                "DATA/example_data.csv",
+                "DATA/house-prices.csv",
             ],
-            custom_modules=[
-                "src.data_loader",
-                "src.model_workflow",
-                "src.model_utils",
-                "src.prediction_service",
-                "src.model_service",
-            ],
+            custom_modules=["data_loader", "model_workflow", "model_utils", "prediction_service"],
         ),
         5: ChapterConfig(
             chapter=5,
@@ -302,20 +272,18 @@ def get_chapter_config(chapter: int) -> Optional[ChapterConfig]:
             description="聚类、降维、异常检测",
             requirements_file="requirements-chapter5.txt",
             data_files=[
-                str(get_data_path("example_data")),
+                "DATA/example_data.csv",
             ],
-            custom_modules=["src.clustering_utils"],
+            custom_modules=["clustering_utils"],
         ),
         6: ChapterConfig(
             chapter=6,
             name="深度学习",
             notebook_file="CHAPTER 6 DEEP LEARNING.ipynb",
-            description="神经网络、TensorFlow/PyTorch 基础",
+            description="神经网络、CNN、RNN、迁移学习",
             requirements_file="requirements-chapter6.txt",
-            data_files=[
-                str(get_data_path("example_data")),
-            ],
-            custom_modules=["src.deep_learning_utils"],
+            data_files=[],
+            custom_modules=["deep_learning_utils"],
         ),
         7: ChapterConfig(
             chapter=7,
@@ -324,15 +292,10 @@ def get_chapter_config(chapter: int) -> Optional[ChapterConfig]:
             description="交叉验证、超参数调优、模型评估",
             requirements_file="requirements-chapter7.txt",
             data_files=[
-                str(get_data_path("example_data")),
-                str(get_data_path("house_prices")),
+                "DATA/example_data.csv",
+                "DATA/house-prices.csv",
             ],
-            custom_modules=[
-                "src.model_optimizer",
-                "src.evaluation_utils",
-                "src.pipeline_builder",
-                "src.model_utils",
-            ],
+            custom_modules=["model_optimizer", "evaluation_utils", "pipeline_builder", "model_utils"],
         ),
         8: ChapterConfig(
             chapter=8,
@@ -341,13 +304,10 @@ def get_chapter_config(chapter: int) -> Optional[ChapterConfig]:
             description="Bagging、Boosting、Stacking、XGBoost、LightGBM",
             requirements_file="requirements-chapter8.txt",
             data_files=[
-                str(get_data_path("example_data")),
-                str(get_data_path("house_prices")),
+                "DATA/example_data.csv",
+                "DATA/house-prices.csv",
             ],
-            custom_modules=[
-                "src.model_service",
-                "src.model_utils",
-            ],
+            custom_modules=["model_service", "model_utils"],
         ),
     }
 
@@ -411,7 +371,7 @@ def check_chapter_requirements(chapter: int) -> Dict:
 
     print(f"\n{Color.MAGENTA}数据文件:{Color.RESET}")
     for data_file in config.data_files:
-        file_path = Path(data_file)
+        file_path = PROJECT_ROOT / data_file
         if file_path.exists():
             size = file_path.stat().st_size
             print_success(f"{data_file:40s} - 存在 ({size:,} 字节)")
@@ -442,7 +402,7 @@ def verify_data_files(data_files: List[str]) -> Tuple[bool, List[str]]:
     """
     missing = []
     for data_file in data_files:
-        file_path = Path(data_file)
+        file_path = PROJECT_ROOT / data_file
         if not file_path.exists():
             missing.append(data_file)
     return len(missing) == 0, missing

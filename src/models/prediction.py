@@ -3,7 +3,7 @@ from typing import Any, Optional, Union, List, Dict
 import numpy as np
 import pandas as pd
 
-from .model_utils import load_model, predict
+from .utils import load_model, predict as _model_predict
 
 
 @dataclass
@@ -38,7 +38,7 @@ def predict(
 ) -> PredictionResult:
     model, metadata = load_model(model_path, check_version=check_version)
 
-    predictions, probabilities = predict(
+    predictions, probabilities = _model_predict(
         model, X, metadata=metadata, return_probs=return_probs
     )
 

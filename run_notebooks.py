@@ -25,14 +25,6 @@ from typing import List, Dict, Tuple, Optional
 
 sys.path.insert(0, str(Path(__file__).parent.resolve()))
 
-from src import (
-    DATA_DIR,
-    DATA_RAW_DIR,
-    OUTPUTS_DIR,
-    NOTEBOOKS_DIR,
-    get_data_path,
-)
-
 from setup_utils import (
     PROJECT_ROOT,
     ChapterConfig,
@@ -92,7 +84,7 @@ def print_missing_report(check_results: Dict) -> None:
         print(f"\n{Color.BOLD}{Color.RED}缺失的数据文件:{Color.RESET}")
         for data_file in check_results["missing_data"]:
             print(f"  - {data_file}")
-        print_info(f"请确保 {DATA_RAW_DIR} 目录存在并包含上述文件")
+        print_info(f"请确保 DATA 目录存在并包含上述文件")
 
 
 def install_chapter_dependencies(chapter: int, include_optional: bool = False) -> bool:
@@ -168,19 +160,19 @@ def check_python_version() -> bool:
 
 
 def check_data_dir() -> bool:
-    """检查数据目录"""
+    """检查 DATA 目录"""
     print_header("数据目录检查")
-    data_dir = DATA_RAW_DIR
+    data_dir = PROJECT_ROOT / "DATA"
     if data_dir.exists():
         files = list(data_dir.glob("*"))
-        print_success(f"数据目录存在 ({data_dir})，包含 {len(files)} 个文件")
+        print_success(f"DATA 目录存在，包含 {len(files)} 个文件")
         for f in files:
             if f.is_file():
                 size = f.stat().st_size
                 print(f"  - {f.name}: {size:,} 字节")
         return True
     else:
-        print_error(f"数据目录不存在: {data_dir}")
+        print_error(f"DATA 目录不存在: {data_dir}")
         return False
 
 
@@ -417,8 +409,8 @@ def main():
     parser.add_argument(
         "--output-dir",
         type=str,
-        default=str(OUTPUTS_DIR / "notebook_runs"),
-        help=f"执行结果输出目录，默认 {OUTPUTS_DIR / 'notebook_runs'}",
+        default="./notebook_outputs",
+        help="执行结果输出目录，默认 ./notebook_outputs",
     )
     parser.add_argument(
         "--timeout",

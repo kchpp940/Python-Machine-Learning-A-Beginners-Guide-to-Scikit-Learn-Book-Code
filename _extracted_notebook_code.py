@@ -1,6 +1,5 @@
 # From CHAPTER 4 SUPERVISED LEARNING .ipynb - cell ch4-save-model-pkl
 # Save the trained model using model_utils (records metadata automatically)
-from src import get_model_path, get_metadata_path
 from model_utils import train_and_save_model, load_model
 from prediction_service import predict
 import sklearn
@@ -13,7 +12,7 @@ model, metadata, scores = train_and_save_model(
     model=tree,
     X_train=X_train,
     y_train=y_train,
-    save_path=str(get_model_path("chapter4_decision_tree")),
+    save_path="model.pkl",
     X_test=X_test,
     y_test=y_test,
     feature_names=feature_cols,
@@ -30,7 +29,7 @@ model, metadata, scores = train_and_save_model(
     method="pickle"
 )
 
-print(f"✅ Model saved to {get_model_path('chapter4_decision_tree')}")
+print(f"✅ Model saved to model.pkl")
 print(f"   Train accuracy: {scores['train_score']:.4f}")
 print(f"   Test accuracy: {scores['test_score']:.4f}")
 print(f"   Features: {feature_cols}")
@@ -40,7 +39,7 @@ print(f"   sklearn version: {metadata['sklearn_version']}")
 print("\n--- Demo: Load saved model and make predictions (using prediction_service) ---")
 
 # Use prediction_service for unified prediction flow
-result = predict(str(get_model_path("chapter4_decision_tree")), X_test[:5], return_probs=True)
+result = predict("model.pkl", X_test[:5], return_probs=True)
 
 print(f"Model: {result.model_type} (Chapter: {result.chapter})")
 print(f"Features: {result.feature_names}")
@@ -62,7 +61,7 @@ for m in models:
     print(f"  - {m['path']} ({m['chapter']}, {m['model_type']}, {m['n_features']} features)")
 
 # Find Chapter 4 model
-ch4_models = [m for m in models if "Chapter 4" in m["chapter"] or str(get_model_path("chapter4_decision_tree")) in m["path"]]
+ch4_models = [m for m in models if "Chapter 4" in m["chapter"] or "model.pkl" in m["path"]]
 if ch4_models:
     model_path = ch4_models[0]["path"]
     print(f"\nUsing model: {model_path}")
@@ -162,7 +161,7 @@ import pandas as pd
 
 # Find Chapter 8 model
 models = list_models()
-ch8_models = [m for m in models if str(get_model_path("chapter8_random_forest")) in m["path"] or "Chapter 8" in m["chapter"]]
+ch8_models = [m for m in models if "random_forest.joblib" in m["path"] or "Chapter 8" in m["chapter"]]
 
 if ch8_models:
     model_path = ch8_models[0]["path"]
@@ -197,6 +196,6 @@ if ch8_models:
     print(f"Batch predictions: {len(batch_result.predictions)} samples")
     print(f"Average confidence: {batch_result.confidence.mean():.4f}")
 else:
-    print(f"Run train_ch8.py first to generate {get_model_path('chapter8_random_forest')}")
+    print("Run train_ch8.py first to generate random_forest.joblib")
 
 
