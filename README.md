@@ -131,10 +131,17 @@ graph TD
 - 🔄 Cross-Validation
 - 🛠️ Pipeline Creation
 
-### 🚀 Chapter 6: Real-World Projects
-- 🏠 House Price Prediction
-- 👥 Customer Segmentation
-- 💭 Sentiment Analysis
+### 🚀 Chapter 6: Deep Learning
+- 🧠 **Neural Networks & Backpropagation**
+  - Keras-based DNN for regression
+  - Manual backpropagation implementation (no frameworks)
+- 🖼️ **Convolutional Neural Networks (CNNs)**
+  - CIFAR-10 image classification (10 classes)
+  - Cat/Dog binary classification
+- 📝 **Recurrent Neural Networks (RNNs/LSTMs)**
+  - IMDB movie review sentiment analysis
+
+> **Note**: Chapter 6 requires TensorFlow/Keras. See [Deep Learning Setup](#-deep-learning-setup) below.
 
 ---
 
@@ -165,11 +172,11 @@ conda activate ml_env
 
 3️⃣ **Install Dependencies**
 ```bash
-# Using pip
-pip install -r requirements.txt
+# Using pip (all chapters)
+pip install -r requirement.txt
 
-# Using conda
-conda env create -f environment.yml
+# For Chapter 6 only (minimal install)
+pip install tensorflow>=2.8.0 keras>=2.8.0 numpy>=1.21.0 matplotlib>=3.4.0 scikit-learn>=1.0.0 jupyter>=1.0.0
 ```
 
 4️⃣ **Launch Jupyter Notebook**
@@ -186,9 +193,59 @@ jupyter notebook
 | ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat) | `>=3.4.0` | Data visualization |
 | ![Seaborn](https://img.shields.io/badge/Seaborn-3776AB?style=flat) | `>=0.11.0` | Statistical visualization |
 | ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat&logo=scikit-learn) | `>=1.0.0` | Machine learning |
-| ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow) | `>=2.8.0` | Deep learning |
-| ![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras) | `>=2.8.0` | Neural networks |
+| ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow) | `>=2.8.0` | Deep learning (Chapter 6 only) |
+| ![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras) | `>=2.8.0` | Neural networks (Chapter 6 only) |
 | ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter) | `>=1.0.0` | Interactive notebooks |
+
+---
+
+
+---
+
+## 🧠 Chapter 6: Deep Learning Setup
+
+### TensorFlow Installation (Chapter 6 Only)
+
+Chapter 6 examples require **TensorFlow 2.8+**. Install using one of the following methods:
+
+#### Option 1: Install from requirement.txt (recommended)
+```bash
+pip install -r requirement.txt
+```
+
+#### Option 2: Install TensorFlow only
+```bash
+# CPU-only (recommended for beginners)
+pip install tensorflow>=2.8.0
+
+# GPU acceleration (requires NVIDIA GPU with CUDA 11.2+ and cuDNN 8.1+)
+pip install tensorflow>=2.8.0
+```
+
+### Troubleshooting
+
+- **Slow download**: TensorFlow is ~500MB. Use `pip install --timeout=1000 tensorflow>=2.8.0`
+- **Windows install fail**: Install [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+- **GPU not detected**: Verify CUDA/cuDNN versions match your TensorFlow version
+- **Out of memory**: Reduce `batch_size` in `deep_learning_utils.py`
+
+### Running Chapter 6 Examples
+
+All Chapter 6 code is centralized in `deep_learning_utils.py`. The notebook calls unified workflow functions:
+
+```python
+from deep_learning_utils import (
+    run_regression_workflow,      # DNN regression
+    run_manual_backprop_workflow, # Manual backpropagation
+    run_cifar10_workflow,         # CIFAR-10 CNN
+    run_catdog_workflow,          # Cat/Dog CNN
+    run_imdb_lstm_workflow        # IMDB sentiment LSTM
+)
+
+model, history = run_regression_workflow()
+```
+
+All model architectures, training hyperparameters (epochs, batch_size), plotting, and prediction demos are managed in `deep_learning_utils.py`.
 
 ---
 
