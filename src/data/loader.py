@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from typing import Optional, List, Tuple, Union, Dict
 from pathlib import Path
 
-from ..config import (
+from .config import (
     get_data_read_path,
     get_data_path,
     DATA_RAW_DIR,

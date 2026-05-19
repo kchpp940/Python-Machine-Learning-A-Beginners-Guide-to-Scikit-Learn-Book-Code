@@ -7,7 +7,7 @@ from sklearn.metrics import (
     mean_squared_error, r2_score,
 )
 
-from ..config import RANDOM_STATE
+from .config import RANDOM_STATE
 
 
 def _is_classification(y: Any) -> bool:

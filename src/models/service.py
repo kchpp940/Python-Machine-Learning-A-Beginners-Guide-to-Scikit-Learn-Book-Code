@@ -9,7 +9,7 @@ import pandas as pd
 import sklearn
 from sklearn.metrics import accuracy_score, mean_squared_error, r2_score
 
-from ..config import (
+from .config import (
     get_model_read_path,
     get_write_path_for_model,
     get_write_path_for_metadata,
@@ -17,7 +17,7 @@ from ..config import (
     MODELS_METADATA_DIR,
     RANDOM_STATE,
 )
-from .prediction import PredictionResult
+from .prediction_service import PredictionResult
 
 
 def _get_metadata_path(model_path: Union[str, Path]) -> Path:
