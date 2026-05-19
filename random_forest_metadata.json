@@ -1,7 +1,7 @@
 {
   "sklearn_version": "1.7.2",
   "python_version": "3.13.9",
-  "saved_at": "2026-05-18T00:21:36.360732",
+  "saved_at": "2026-05-19T09:05:12.338031",
   "model_info": {
     "model_type": "RandomForestClassifier",
     "module": "sklearn.ensemble._forest",
@@ -42,13 +42,17 @@
   "n_features": 10,
   "target_name": "class",
   "target_dtype": "int64",
+  "target_classes": [
+    "0",
+    "1"
+  ],
   "chapter": "Chapter 8",
   "section": "8.2 Bagging (Bootstrap Aggregating)",
+  "notebook_source": "CHAPTER 8 THE POWER OF COMBINING ENSEMBLE LEARNING METHODS.ipynb",
   "task": "classification",
   "data_source": "make_classification",
   "n_estimators": 10,
   "max_features": "sqrt",
   "ensemble_method": "RandomForest (Bagging)",
-  "notebook_source": "CHAPTER 8 THE POWER OF COMBINING ENSEMBLE LEARNING METHODS.ipynb",
   "description": "RandomForestClassifier with 10 trees trained on make_classification data"
 }
